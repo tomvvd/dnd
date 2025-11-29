@@ -1,0 +1,38 @@
+<div class="login-container">
+    <h2>Connexion à l'application</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input id="username" type="text" formControlName="username" placeholder="Entrez votre nom d'utilisateur">
+
+            @if (f['username'].invalid && f['username'].touched) {
+            <div class="error-message">
+                <span>Le nom d'utilisateur est requis.</span>
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input id="password" type="password" formControlName="password" placeholder="Entrez votre mot de passe">
+
+            @if (f['password'].invalid && f['password'].touched) {
+            <div class="error-message">
+                @if (f['password'].errors?.['required']) {
+                <span>Le mot de passe est requis.</span>
+                }
+                @if (f['password'].errors?.['minlength']) {
+                <span>Minimum 6 caractères requis.</span>
+                }
+            </div>
+            }
+        </div>
+        
+
+        <button type="submit" [disabled]="loginForm.invalid">
+            Se connecter
+        </button>
+    </form>
+</div>
